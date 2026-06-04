@@ -8,6 +8,8 @@ _git_askpass_setup() {
 	[[ -z "${GIT_TOKEN:-}" ]] && return 0
 	local f
 	f="$(mktemp)"
+	# $1 is literal in the generated askpass script, not expanded here
+	# shellcheck disable=SC2016
 	printf '#!/bin/sh\ncase "$1" in *[Uu]sername*) echo "%s";; *) echo "%s";; esac\n' \
 		"${GIT_USERNAME:-x-access-token}" "$GIT_TOKEN" > "$f"
 	chmod 700 "$f"
