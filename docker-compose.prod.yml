@@ -1,0 +1,22 @@
+# Prod: content pulled from a git monorepo on boot (set GIT_REPO in .env).
+# Config comes from .env (copy .env.example -> .env). txAdmin panel is published;
+# firewall it or front it with a reverse proxy + auth.
+# Run: docker compose -f docker-compose.prod.yml up -d
+services:
+  fivem:
+    image: fivem-docker:latest
+    restart: unless-stopped
+    # fxserver's console needs a tty; required for direct mode (TXADMIN=0),
+    # harmless in txAdmin mode
+    tty: true
+    stdin_open: true
+    env_file: .env
+    ports:
+      - "${FIVEM_PORT:-30120}:30120/tcp"
+      - "${FIVEM_PORT:-30120}:30120/udp"
+      - "${TXADMIN_PORT:-47291}:47291/tcp"
+    volumes:
+      - fivem-data:/data
+
+volumes:
+  fivem-data:

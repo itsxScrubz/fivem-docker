@@ -1,0 +1,10 @@
+*.md
+DESIGN.md
+README.md
+LICENSE
+test/
+.git
+.gitignore
+.github/
+Makefile
+docker-compose*.yml

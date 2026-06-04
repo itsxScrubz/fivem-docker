@@ -1,0 +1,7 @@
+# Copy to database.docker.cfg and set your MySQL creds. Bind-mounted over
+# database.cfg in the container so bare-metal keeps 127.0.0.1.
+# host.docker.internal resolves to the host running Docker. Connection arrives
+# from the docker network, so the MySQL user must be granted for '%' (or
+# '172.17.%'), not localhost, and MySQL must bind 0.0.0.0.
+# `set` only — `setr` leaks creds to every client (F8 console).
+set mysql_connection_string "mysql://DB_USER:DB_PASS@host.docker.internal:3306/DB_NAME?charset=utf8mb4"

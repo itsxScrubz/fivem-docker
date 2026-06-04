@@ -1,0 +1,19 @@
+# secrets — never commit license keys / git tokens / db creds
+secrets/
+.env
+*.key
+*.pem
+*.token
+
+# local test content (bind-mount targets)
+server/
+data/
+
+# OS / editor stoofs
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# logs
+*.log
